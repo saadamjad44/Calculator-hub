@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free percentage calculator - Calculate percentages, percentage increase/decrease, and percentage difference easily. Perfect for students and professionals in Pakistan.">
+    <meta name="keywords" content="percentage calculator, calculate percentage, percentage increase, percentage decrease, pakistan">
+    <title>Percentage Calculator - Calculate Percentages Online Free | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-tool {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Percentage Calculator
+            </div>
+
+            <h1 class="page-title">Percentage Calculator</h1>
+            <p class="page-subtitle">Calculate percentages quickly and easily - Perfect for students, shoppers, and professionals</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calculator-tool">
+                    <!-- Calculator 1: What is X% of Y? -->
+                    <div class="calc-card">
+                        <h3>What is X% of Y?</h3>
+                        <form id="calc1Form">
+                            <div class="form-group">
+                                <label>Percentage (%)</label>
+                                <input type="number" id="percent1" placeholder="e.g., 20" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Number</label>
+                                <input type="number" id="number1" placeholder="e.g., 500" step="0.01" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Calculate</button>
+                        </form>
+                        <div id="result1" class="result"></div>
+                    </div>
+
+                    <!-- Calculator 2: X is what % of Y? -->
+                    <div class="calc-card">
+                        <h3>X is what % of Y?</h3>
+                        <form id="calc2Form">
+                            <div class="form-group">
+                                <label>Number (X)</label>
+                                <input type="number" id="number2" placeholder="e.g., 50" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Total (Y)</label>
+                                <input type="number" id="number3" placeholder="e.g., 200" step="0.01" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Calculate</button>
+                        </form>
+                        <div id="result2" class="result"></div>
+                    </div>
+
+                    <!-- Calculator 3: Percentage Increase/Decrease -->
+                    <div class="calc-card">
+                        <h3>Percentage Increase/Decrease</h3>
+                        <form id="calc3Form">
+                            <div class="form-group">
+                                <label>Old Value</label>
+                                <input type="number" id="oldValue" placeholder="e.g., 100" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>New Value</label>
+                                <input type="number" id="newValue" placeholder="e.g., 120" step="0.01" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Calculate</button>
+                        </form>
+                        <div id="result3" class="result"></div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Shopping:</strong> Calculate discounts and savings</li>
+                            <li><strong>Exams:</strong> Find percentage of marks obtained</li>
+                            <li><strong>Business:</strong> Calculate profit margins and growth</li>
+                            <li><strong>Finance:</strong> Interest rates and returns</li>
+                            <li><strong>Daily Life:</strong> Tips, taxes, and comparisons</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>What is Percentage?</h2>
+                        <p>Percentage means "per hundred" (from Latin per centum). It's a way to express a number as a fraction of 100. The symbol % is used to denote percentage.</p>
+                        <p><strong>Example:</strong> 25% means 25 out of 100, or 25/100, or 0.25</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>How to Calculate Percentage?</h2>
+                        <h3>Formula 1: What is X% of Y?</h3>
+                        <p><strong>Result = (X ÷ 100) × Y</strong></p>
+                        <p>Example: What is 20% of 500?<br>
+                        Result = (20 ÷ 100) × 500 = 100</p>
+
+                        <h3>Formula 2: X is what % of Y?</h3>
+                        <p><strong>Result = (X ÷ Y) × 100</strong></p>
+                        <p>Example: 50 is what % of 200?<br>
+                        Result = (50 ÷ 200) × 100 = 25%</p>
+
+                        <h3>Formula 3: Percentage Change</h3>
+                        <p><strong>Result = [(New - Old) ÷ Old] × 100</strong></p>
+                        <p>Example: From 100 to 120<br>
+                        Result = [(120 - 100) ÷ 100] × 100 = 20% increase</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Examples (Pakistan)</h2>
+
+                        <h3>1. Shopping Discount</h3>
+                        <p>A shirt costs Rs. 2,000 with 30% discount.<br>
+                        Discount = 30% of 2,000 = Rs. 600<br>
+                        Final Price = 2,000 - 600 = Rs. 1,400</p>
+
+                        <h3>2. Exam Marks</h3>
+                        <p>You scored 420 out of 500 marks.<br>
+                        Percentage = (420 ÷ 500) × 100 = 84%</p>
+
+                        <h3>3. Salary Increase</h3>
+                        <p>Salary increased from Rs. 50,000 to Rs. 55,000<br>
+                        Increase = [(55,000 - 50,000) ÷ 50,000] × 100 = 10%</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Confusing "of" and "is":</strong> "20% of 100" is different from "20 is what % of 100"</li>
+                            <li><strong>Wrong base:</strong> Always divide by the original/old value for percentage change</li>
+                            <li><strong>Forgetting to multiply by 100:</strong> Remember to convert decimal to percentage</li>
+                            <li><strong>Adding percentages directly:</strong> 10% + 20% ≠ 30% in most cases</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>Students:</strong> Calculate exam percentages and grades</li>
+                            <li><strong>Shoppers:</strong> Find actual discount amounts</li>
+                            <li><strong>Business Owners:</strong> Calculate profit margins</li>
+                            <li><strong>Employees:</strong> Understand salary increments</li>
+                            <li><strong>Investors:</strong> Calculate returns and growth</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> This calculator provides estimates for educational purposes. For important financial decisions, please consult a professional. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/calculators/percentage.js"></script>
+</body>
+</html>

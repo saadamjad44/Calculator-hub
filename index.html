@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online calculators for finance, conversions, and daily use. Calculate EMI, tax, BMI, GPA, percentage and more. Pakistan-focused calculator hub.">
+    <meta name="keywords" content="calculator, online calculator, emi calculator pakistan, tax calculator, gpa calculator, percentage calculator">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Calculator Hub - Free Online Calculators for Pakistan">
+    <meta property="og:description" content="Comprehensive collection of calculators for students, professionals, and businesses in Pakistan">
+    <meta property="og:type" content="website">
+
+    <title>Calculator Hub - Free Online Calculators | Pakistan</title>
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <h1>🧮 Calculator Hub</h1>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#calculators">Calculators</a></li>
+                        <li><a href="#converters">Converters</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero__title">Free Online Calculators for Pakistan</h2>
+            <p class="hero__subtitle">Fast, accurate, and easy-to-use tools for students, professionals, and businesses</p>
+
+            <!-- Sticky Search Bar -->
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search calculators (e.g., EMI, Tax, GPA)..."
+                    class="search-box__input"
+                    autocomplete="off"
+                >
+                <button class="search-box__button">🔍</button>
+
+                <!-- Search Results Dropdown -->
+                <div id="searchResults" class="search-results hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Calculators -->
+    <section class="featured" id="calculators">
+        <div class="container">
+            <h2 class="section-title">Popular Calculators</h2>
+            <div class="calculator-grid">
+                <!-- Finance Calculators -->
+                <a href="calculators/emi-calculator.html" class="calculator-card">
+                    <div class="calculator-card__icon">💰</div>
+                    <h3 class="calculator-card__title">EMI Calculator</h3>
+                    <p class="calculator-card__description">Calculate loan EMI and interest for Pakistan</p>
+                    <span class="calculator-card__badge">Finance</span>
+                </a>
+
+                <a href="calculators/tax-calculator.html" class="calculator-card">
+                    <div class="calculator-card__icon">📊</div>
+                    <h3 class="calculator-card__title">Tax Calculator</h3>
+                    <p class="calculator-card__description">Pakistan income tax calculator 2026</p>
+                    <span class="calculator-card__badge">Finance</span>
+                </a>
+
+                <a href="calculators/percentage-calculator.html" class="calculator-card">
+                    <div class="calculator-card__icon">%</div>
+                    <h3 class="calculator-card__title">Percentage Calculator</h3>
+                    <p class="calculator-card__description">Calculate percentages easily</p>
+                    <span class="calculator-card__badge">Daily Use</span>
+                </a>
+
+                <a href="calculators/gpa-calculator.html" class="calculator-card">
+                    <div class="calculator-card__icon">🎓</div>
+                    <h3 class="calculator-card__title">GPA Calculator</h3>
+                    <p class="calculator-card__description">Calculate your GPA and CGPA</p>
+                    <span class="calculator-card__badge">Student</span>
+                </a>
+
+                <a href="calculators/bmi-calculator.html" class="calculator-card">
+                    <div class="calculator-card__icon">⚖️</div>
+                    <h3 class="calculator-card__title">BMI Calculator</h3>
+                    <p class="calculator-card__description">Body Mass Index calculator</p>
+                    <span class="calculator-card__badge">Health</span>
+                </a>
+
+                <a href="calculators/currency-converter.html" class="calculator-card">
+                    <div class="calculator-card__icon">💱</div>
+                    <h3 class="calculator-card__title">Currency Converter</h3>
+                    <p class="calculator-card__description">PKR to USD, EUR, GBP live rates</p>
+                    <span class="calculator-card__badge">Converter</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Calculator Categories</h2>
+            <div class="category-grid">
+                <!-- Finance -->
+                <div class="category-card">
+                    <div class="category-icon">💼</div>
+                    <h3>Finance Calculators</h3>
+                    <p>Tools for financial planning and calculations</p>
+                    <ul>
+                        <li><a href="calculators/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="calculators/interest-calculator.html">Interest Calculator</a></li>
+                        <li><a href="calculators/tax-calculator.html">Tax Calculator (Pakistan)</a></li>
+                        <li><a href="calculators/markup-calculator.html">Markup Calculator</a></li>
+                        <li><a href="calculators/profit-margin-calculator.html">Profit Margin</a></li>
+                        <li><a href="calculators/discount-calculator.html">Discount Calculator</a></li>
+                    </ul>
+                </div>
+
+                <!-- Converters -->
+                <div class="category-card">
+                    <div class="category-icon">🔄</div>
+                    <h3>Converters</h3>
+                    <p>Convert between different units and currencies</p>
+                    <ul>
+                        <li><a href="calculators/currency-converter.html">Currency Converter</a></li>
+                        <li><a href="calculators/length-converter.html">Length Converter</a></li>
+                        <li><a href="calculators/weight-converter.html">Weight Converter</a></li>
+                        <li><a href="calculators/temperature-converter.html">Temperature Converter</a></li>
+                        <li><a href="calculators/time-converter.html">Time Converter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Daily Use -->
+                <div class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3>Daily Use Calculators</h3>
+                    <p>Everyday tools for students and professionals</p>
+                    <ul>
+                        <li><a href="calculators/percentage-calculator.html">Percentage Calculator</a></li>
+                        <li><a href="calculators/age-calculator.html">Age Calculator</a></li>
+                        <li><a href="calculators/bmi-calculator.html">BMI Calculator</a></li>
+                        <li><a href="calculators/gpa-calculator.html">GPA Calculator</a></li>
+                        <li><a href="calculators/speed-calculator.html">Speed Calculator</a></li>
+                        <li><a href="calculators/date-calculator.html">Date Difference</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Calculator Hub?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🇵🇰</div>
+                    <h3>Pakistan-Focused</h3>
+                    <p>Calculators designed for Pakistani users with local tax slabs, PKR currency, and relevant examples</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast & Accurate</h3>
+                    <p>Lightning-fast calculations with accurate formulas and real-time results</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works perfectly on all devices - phone, tablet, or desktop</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>All calculations happen in your browser. We don't store your data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations. Free online calculators for Pakistan.</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4>Popular Calculators</h4>
+                    <ul>
+                        <li><a href="calculators/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="calculators/tax-calculator.html">Tax Calculator</a></li>
+                        <li><a href="calculators/gpa-calculator.html">GPA Calculator</a></li>
+                        <li><a href="calculators/percentage-calculator.html">Percentage Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/search.js"></script>
+</body>
+</html>

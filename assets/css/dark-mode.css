@@ -1,0 +1,36 @@
+/* Dark Mode Styles */
+body.dark-mode {
+    --text-color: #f9fafb;
+    --bg-color: #111827;
+    --card-bg: #1f2937;
+    --border-color: #374151;
+}
+
+body.dark-mode .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #059669 100%);
+}
+
+body.dark-mode .calculator-card__description,
+body.dark-mode .category-card a,
+body.dark-mode .category-card p,
+body.dark-mode .feature-card p {
+    color: #9ca3af;
+}
+
+body.dark-mode .search-box__input {
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+body.dark-mode .search-results {
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+body.dark-mode .suggestion-item {
+    color: var(--text-color);
+}
+
+body.dark-mode .suggestion-item:hover {
+    background: var(--bg-color);
+}
