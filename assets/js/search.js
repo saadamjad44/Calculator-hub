@@ -71,6 +71,27 @@ const calculators = [
         keywords: ['markup', 'profit', 'selling price', 'business', 'منافع'],
         category: 'Finance',
         description: 'Calculate markup and selling price'
+    },
+    {
+        name: 'Simple Calculator',
+        url: 'calculators/simple-calculator.html',
+        keywords: ['calculator', 'basic', 'arithmetic', 'add', 'subtract', 'multiply', 'divide', 'حساب'],
+        category: 'Basic',
+        description: 'Basic arithmetic calculator'
+    },
+    {
+        name: 'Scientific Calculator',
+        url: 'calculators/scientific-calculator.html',
+        keywords: ['scientific', 'advanced', 'trigonometry', 'logarithm', 'sin', 'cos', 'tan', 'log'],
+        category: 'Basic',
+        description: 'Advanced scientific calculator'
+    },
+    {
+        name: 'Temperature Converter',
+        url: 'calculators/temperature-converter.html',
+        keywords: ['temperature', 'celsius', 'fahrenheit', 'kelvin', 'weather', 'درجہ حرارت'],
+        category: 'Converter',
+        description: 'Convert Celsius, Fahrenheit, Kelvin'
     }
 ];
 

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Temperature Converter - Convert Celsius, Fahrenheit, and Kelvin. Perfect for Pakistan weather and cooking.">
+    <meta name="keywords" content="temperature converter, celsius to fahrenheit, fahrenheit to celsius, kelvin converter">
+    <title>Temperature Converter - Celsius, Fahrenheit, Kelvin | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .temp-input-group {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+
+        .temp-input-group.active {
+            border-color: var(--primary-color);
+        }
+
+        .temp-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .temp-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .temp-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .temp-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .temp-unit {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .quick-temps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .quick-temp-btn {
+            padding: 0.75rem;
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .quick-temp-btn:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .quick-temps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Temperature Converter
+            </div>
+
+            <h1 class="page-title">Temperature Converter</h1>
+            <p class="page-subtitle">Convert between Celsius, Fahrenheit, and Kelvin</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Convert Temperature</h3>
+
+                    <div class="temp-input-group" id="celsiusGroup">
+                        <div class="temp-label">Celsius</div>
+                        <div class="temp-input-wrapper">
+                            <input type="number" class="temp-input" id="celsius" placeholder="0" step="0.1">
+                            <span class="temp-unit">°C</span>
+                        </div>
+                    </div>
+
+                    <div class="temp-input-group" id="fahrenheitGroup">
+                        <div class="temp-label">Fahrenheit</div>
+                        <div class="temp-input-wrapper">
+                            <input type="number" class="temp-input" id="fahrenheit" placeholder="32" step="0.1">
+                            <span class="temp-unit">°F</span>
+                        </div>
+                    </div>
+
+                    <div class="temp-input-group" id="kelvinGroup">
+                        <div class="temp-label">Kelvin</div>
+                        <div class="temp-input-wrapper">
+                            <input type="number" class="temp-input" id="kelvin" placeholder="273.15" step="0.1">
+                            <span class="temp-unit">K</span>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.75rem;">Quick Temperatures:</h4>
+                    <div class="quick-temps">
+                        <button class="quick-temp-btn" onclick="setTemp(0, 'celsius')">Water Freezes<br>0°C</button>
+                        <button class="quick-temp-btn" onclick="setTemp(25, 'celsius')">Room Temp<br>25°C</button>
+                        <button class="quick-temp-btn" onclick="setTemp(37, 'celsius')">Body Temp<br>37°C</button>
+                        <button class="quick-temp-btn" onclick="setTemp(45, 'celsius')">Hot Day<br>45°C</button>
+                        <button class="quick-temp-btn" onclick="setTemp(100, 'celsius')">Water Boils<br>100°C</button>
+                        <button class="quick-temp-btn" onclick="setTemp(-273.15, 'celsius')">Absolute Zero<br>-273.15°C</button>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this converter?</h2>
+                        <ul>
+                            <li><strong>Weather:</strong> Convert international weather forecasts</li>
+                            <li><strong>Cooking:</strong> Convert recipe temperatures</li>
+                            <li><strong>Science:</strong> Lab experiments and calculations</li>
+                            <li><strong>Travel:</strong> Understand temperatures abroad</li>
+                            <li><strong>Education:</strong> Physics and chemistry problems</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Temperature Scales</h2>
+                        <h3>Celsius (°C)</h3>
+                        <p>Most common worldwide, including Pakistan. Water freezes at 0°C and boils at 100°C.</p>
+
+                        <h3>Fahrenheit (°F)</h3>
+                        <p>Used in USA. Water freezes at 32°F and boils at 212°F.</p>
+
+                        <h3>Kelvin (K)</h3>
+                        <p>Scientific scale. Absolute zero is 0K. No degree symbol used.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Conversion Formulas</h2>
+                        <h3>Celsius to Fahrenheit:</h3>
+                        <p><strong>°F = (°C × 9/5) + 32</strong></p>
+
+                        <h3>Fahrenheit to Celsius:</h3>
+                        <p><strong>°C = (°F - 32) × 5/9</strong></p>
+
+                        <h3>Celsius to Kelvin:</h3>
+                        <p><strong>K = °C + 273.15</strong></p>
+
+                        <h3>Kelvin to Celsius:</h3>
+                        <p><strong>°C = K - 273.15</strong></p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Temperatures in Pakistan</h2>
+                        <ul>
+                            <li><strong>Winter (Lahore):</strong> 5-15°C (41-59°F)</li>
+                            <li><strong>Summer (Karachi):</strong> 30-40°C (86-104°F)</li>
+                            <li><strong>Summer (Jacobabad):</strong> 45-50°C (113-122°F)</li>
+                            <li><strong>Room Temperature:</strong> 20-25°C (68-77°F)</li>
+                            <li><strong>Body Temperature:</strong> 37°C (98.6°F)</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Cooking Temperatures</h2>
+                        <ul>
+                            <li><strong>Low Oven:</strong> 150°C (300°F)</li>
+                            <li><strong>Medium Oven:</strong> 180°C (350°F)</li>
+                            <li><strong>Hot Oven:</strong> 200°C (400°F)</li>
+                            <li><strong>Very Hot:</strong> 230°C (450°F)</li>
+                            <li><strong>Boiling Water:</strong> 100°C (212°F)</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Temperature Tips</h2>
+                        <ul>
+                            <li>Pakistan uses Celsius for weather</li>
+                            <li>USA recipes often use Fahrenheit</li>
+                            <li>Scientific work uses Kelvin or Celsius</li>
+                            <li>Body temperature: 37°C is normal</li>
+                            <li>Fever: Above 38°C (100.4°F)</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/temperature.js"></script>
+    <script>
+        // Add keyboards to inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            addKeyboard('celsius', 'numeric');
+            addKeyboard('fahrenheit', 'numeric');
+            addKeyboard('kelvin', 'numeric');
+        });
+    </script>
+</body>
+</html>
