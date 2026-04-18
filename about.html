@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Calculator Hub - Free online calculators for Pakistan. Learn about our mission to provide accurate and easy-to-use calculators.">
+    <meta name="keywords" content="about calculator hub, pakistan calculators, free calculators">
+    <title>About Us - Calculator Hub Pakistan</title>
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .about-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+        }
+
+        .content-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .content-section h3 {
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+        }
+
+        .content-section p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .content-section ul {
+            margin-left: 2rem;
+            line-height: 1.8;
+        }
+
+        .content-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-box {
+            padding: 1.5rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+
+        .feature-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="calculators.html">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="about-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">About Calculator Hub</h1>
+                <p class="page-subtitle">Your trusted source for free online calculators in Pakistan</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Who We Are</h2>
+                <p>Calculator Hub is a free online platform providing accurate and easy-to-use calculators specifically designed for Pakistani users. We understand the unique needs of our users, from calculating FBR tax slabs to EMI for home loans in Pakistan.</p>
+                <p>Launched in 2026, our mission is to make complex calculations simple and accessible to everyone - students, professionals, business owners, and homemakers across Pakistan.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Our Mission</h2>
+                <p>To provide free, accurate, and user-friendly calculators that help Pakistanis make better financial, educational, and health-related decisions.</p>
+
+                <h3>What We Offer:</h3>
+                <ul>
+                    <li><strong>Pakistan-Specific Calculators:</strong> FBR tax slabs, PKR currency, local examples</li>
+                    <li><strong>100% Free:</strong> No registration, no hidden fees, completely free</li>
+                    <li><strong>Privacy First:</strong> All calculations happen in your browser, we don't store your data</li>
+                    <li><strong>Mobile Friendly:</strong> Works perfectly on phones, tablets, and desktops</li>
+                    <li><strong>Dark Mode:</strong> Easy on the eyes, day or night</li>
+                    <li><strong>No Ads (Yet):</strong> Clean, distraction-free experience</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>Our Calculators</h2>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <h3>🧮 Basic Calculators</h3>
+                        <p>Simple and Scientific calculators for everyday math</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>💰 Finance Calculators</h3>
+                        <p>EMI, Tax, Interest, Discount calculators for Pakistan</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>🎓 Education Calculators</h3>
+                        <p>GPA calculator for Pakistani universities</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>⚕️ Health Calculators</h3>
+                        <p>BMI calculator with ideal weight ranges</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>🔧 Utility Calculators</h3>
+                        <p>Age calculator and more useful tools</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>📊 Percentage Calculator</h3>
+                        <p>Multiple percentage calculations in one tool</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Why Choose Calculator Hub?</h2>
+                <h3>🇵🇰 Made for Pakistan</h3>
+                <p>Unlike generic calculator websites, we understand Pakistani needs. Our tax calculator uses FBR slabs, EMI calculator shows rates from Pakistani banks, and all examples are relevant to Pakistan.</p>
+
+                <h3>⚡ Fast & Accurate</h3>
+                <p>All calculations happen instantly in your browser. No waiting, no server delays. We use verified formulas to ensure accuracy.</p>
+
+                <h3>🔒 Your Privacy Matters</h3>
+                <p>We don't track your calculations, don't require registration, and don't store your personal data. Everything happens locally in your browser.</p>
+
+                <h3>📱 Works Everywhere</h3>
+                <p>Whether you're on a phone in Karachi, a tablet in Lahore, or a desktop in Islamabad - Calculator Hub works perfectly on all devices.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Our Values</h2>
+                <ul>
+                    <li><strong>Accuracy:</strong> We use verified formulas and test all calculators thoroughly</li>
+                    <li><strong>Simplicity:</strong> Easy-to-use interface, no complicated jargon</li>
+                    <li><strong>Transparency:</strong> Clear explanations, formulas, and examples</li>
+                    <li><strong>Accessibility:</strong> Free for everyone, no barriers</li>
+                    <li><strong>Privacy:</strong> Your data stays with you</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>Contact Us</h2>
+                <p>Have questions, suggestions, or found a bug? We'd love to hear from you!</p>
+                <p><a href="contact.html" style="color: var(--primary-color); font-weight: 600;">Contact Us →</a></p>
+            </div>
+
+            <div class="content-section" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <h2>Disclaimer</h2>
+                <p>Calculator Hub provides calculators for informational purposes only. While we strive for accuracy, always verify important calculations with professionals. For tax matters, consult FBR or a tax advisor. For financial decisions, consult your bank or financial advisor.</p>
+                <p><a href="disclaimer.html" style="color: #f59e0b; font-weight: 600;">Read Full Disclaimer →</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/theme.js"></script>
+</body>
+</html>
