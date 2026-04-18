@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Age Calculator - Calculate your exact age in years, months, days, hours, and minutes. Perfect for Pakistan with Urdu date support.">
+    <meta name="keywords" content="age calculator, date calculator, pakistan age calculator, umr calculator, birthday calculator">
+    <title>Age Calculator - Calculate Your Exact Age | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .date-inputs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .date-inputs input {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        .date-inputs input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .age-display {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .age-display .main-age {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .age-display .sub-age {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .age-breakdown {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .age-item {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .age-item .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .age-item .label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .next-birthday {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #fef3c7;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .next-birthday strong {
+            color: #f59e0b;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .age-display .main-age {
+                font-size: 2rem;
+            }
+
+            .age-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Age Calculator
+            </div>
+
+            <h1 class="page-title">Age Calculator</h1>
+            <p class="page-subtitle">Calculate your exact age in years, months, days, hours, and minutes</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Calculate Your Age</h3>
+                    <form id="ageForm">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <div class="date-inputs">
+                                <input type="number" id="birthDay" placeholder="DD" min="1" max="31" required>
+                                <input type="number" id="birthMonth" placeholder="MM" min="1" max="12" required>
+                                <input type="number" id="birthYear" placeholder="YYYY" min="1900" max="2026" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Calculate Age On</label>
+                            <div class="date-inputs">
+                                <input type="number" id="currentDay" placeholder="DD" min="1" max="31" required>
+                                <input type="number" id="currentMonth" placeholder="MM" min="1" max="12" required>
+                                <input type="number" id="currentYear" placeholder="YYYY" min="1900" max="2100" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Calculate Age</button>
+                    </form>
+
+                    <!-- Results -->
+                    <div id="results" class="results">
+                        <h3>Your Age</h3>
+
+                        <div class="age-display">
+                            <div class="main-age" id="mainAge">0 Years</div>
+                            <div class="sub-age" id="subAge">0 Months, 0 Days</div>
+                        </div>
+
+                        <div class="age-breakdown">
+                            <div class="age-item">
+                                <div class="number" id="totalMonths">0</div>
+                                <div class="label">Total Months</div>
+                            </div>
+                            <div class="age-item">
+                                <div class="number" id="totalWeeks">0</div>
+                                <div class="label">Total Weeks</div>
+                            </div>
+                            <div class="age-item">
+                                <div class="number" id="totalDays">0</div>
+                                <div class="label">Total Days</div>
+                            </div>
+                            <div class="age-item">
+                                <div class="number" id="totalHours">0</div>
+                                <div class="label">Total Hours</div>
+                            </div>
+                        </div>
+
+                        <div class="next-birthday" id="nextBirthday">
+                            <strong>Next Birthday:</strong> <span id="birthdayInfo">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Birthday:</strong> Know your exact age</li>
+                            <li><strong>Documents:</strong> Fill age in forms and applications</li>
+                            <li><strong>Retirement:</strong> Calculate retirement age</li>
+                            <li><strong>School Admission:</strong> Check age eligibility</li>
+                            <li><strong>Job Applications:</strong> Verify age requirements</li>
+                            <li><strong>Relationships:</strong> Calculate age difference</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>What is Age Calculator?</h2>
+                        <p>An age calculator is a tool that calculates your exact age from your date of birth to any given date. It shows your age in years, months, days, hours, and even minutes. Perfect for Pakistan where exact age is needed for CNIC, passport, and job applications.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>How Age is Calculated?</h2>
+                        <p><strong>Age = Current Date - Birth Date</strong></p>
+                        <p>The calculator counts the complete years, months, and days between two dates.</p>
+                        <p><strong>Example:</strong></p>
+                        <ul>
+                            <li>Birth Date: 15 January 2000</li>
+                            <li>Current Date: 18 April 2026</li>
+                            <li>Age: 26 years, 3 months, 3 days</li>
+                            <li>Total Days: 9,590 days</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Example (Pakistan)</h2>
+                        <h3>Student Applying for University:</h3>
+                        <ul>
+                            <li>Birth Date: 10 August 2005</li>
+                            <li>Application Date: 18 April 2026</li>
+                            <li>Age: 20 years, 8 months, 8 days</li>
+                            <li>Eligible: Yes (18+ required)</li>
+                        </ul>
+
+                        <h3>Employee Checking Retirement:</h3>
+                        <ul>
+                            <li>Birth Date: 5 March 1966</li>
+                            <li>Current Date: 18 April 2026</li>
+                            <li>Age: 60 years, 1 month, 13 days</li>
+                            <li>Retirement Age: 60 years (reached)</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Age Milestones in Pakistan</h2>
+                        <ul>
+                            <li><strong>5 years:</strong> School admission age</li>
+                            <li><strong>18 years:</strong> CNIC eligibility, voting rights</li>
+                            <li><strong>21 years:</strong> Marriage age for males</li>
+                            <li><strong>18 years:</strong> Marriage age for females</li>
+                            <li><strong>22 years:</strong> Minimum age for government jobs</li>
+                            <li><strong>60 years:</strong> Retirement age (government)</li>
+                            <li><strong>65 years:</strong> Senior citizen benefits</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Wrong date format:</strong> Use DD/MM/YYYY format</li>
+                            <li><strong>Invalid dates:</strong> Check month has correct days (Feb = 28/29)</li>
+                            <li><strong>Future birth date:</strong> Birth date cannot be in future</li>
+                            <li><strong>Leap year:</strong> Remember Feb 29 in leap years</li>
+                            <li><strong>Time zones:</strong> Use local Pakistan time</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>Students:</strong> Check age for admissions</li>
+                            <li><strong>Job Seekers:</strong> Verify age requirements</li>
+                            <li><strong>Parents:</strong> Track child's age for school</li>
+                            <li><strong>HR Departments:</strong> Verify employee age</li>
+                            <li><strong>Government Offices:</strong> Age verification for documents</li>
+                            <li><strong>Anyone:</strong> Know exact age anytime</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Age Calculation Methods</h2>
+                        <h3>1. Complete Years Method</h3>
+                        <p>Counts only complete years (most common in Pakistan)</p>
+
+                        <h3>2. Exact Age Method</h3>
+                        <p>Includes years, months, and days (used in legal documents)</p>
+
+                        <h3>3. Total Days Method</h3>
+                        <p>Converts entire age to days (used in medical calculations)</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Interesting Age Facts</h2>
+                        <ul>
+                            <li>Average life expectancy in Pakistan: 67 years</li>
+                            <li>You've lived approximately 10,000 days by age 27</li>
+                            <li>Your heart beats about 100,000 times per day</li>
+                            <li>Leap year babies celebrate real birthday every 4 years</li>
+                            <li>Pakistan's median age: 23 years (young population)</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> This calculator provides approximate age calculations. For legal and official purposes, always verify with official documents like CNIC or birth certificate. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/age.js"></script>
+    <script>
+        // Set current date as default
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            document.getElementById('currentDay').value = today.getDate();
+            document.getElementById('currentMonth').value = today.getMonth() + 1;
+            document.getElementById('currentYear').value = today.getFullYear();
+
+            // Add keyboards to date inputs
+            addKeyboard('birthDay', 'age');
+            addKeyboard('birthMonth', 'age');
+            addKeyboard('birthYear', 'age');
+            addKeyboard('currentDay', 'age');
+            addKeyboard('currentMonth', 'age');
+            addKeyboard('currentYear', 'age');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Discount Calculator - Calculate discount percentage, final price, and savings. Perfect for Pakistan shopping and sales.">
+    <meta name="keywords" content="discount calculator, sale calculator, percentage off, pakistan shopping, price calculator">
+    <title>Discount Calculator - Calculate Sale Price & Savings | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .calculator-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .calculator-content {
+            display: none;
+        }
+
+        .calculator-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .savings-display {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .savings-display .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .savings-display .label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 700;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .calculator-tabs {
+                flex-direction: column;
+            }
+
+            .savings-display .amount {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Discount Calculator
+            </div>
+
+            <h1 class="page-title">Discount Calculator</h1>
+            <p class="page-subtitle">Calculate discount percentage, final price, and savings on sales</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Calculate Discount</h3>
+
+                    <div class="calculator-tabs">
+                        <button class="tab-btn active" data-tab="discount-price">Discount Price</button>
+                        <button class="tab-btn" data-tab="discount-percent">Discount %</button>
+                        <button class="tab-btn" data-tab="original-price">Original Price</button>
+                    </div>
+
+                    <!-- Calculator 1: Calculate Final Price -->
+                    <div class="calculator-content active" id="discount-price">
+                        <form id="discountPriceForm">
+                            <div class="form-group">
+                                <label>Original Price (Rs.)</label>
+                                <input type="number" id="originalPrice1" placeholder="e.g., 5000" min="0" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Discount Percentage (%)</label>
+                                <input type="number" id="discountPercent1" placeholder="e.g., 20" min="0" max="100" step="0.01" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Calculate Final Price</button>
+                        </form>
+                    </div>
+
+                    <!-- Calculator 2: Calculate Discount Percentage -->
+                    <div class="calculator-content" id="discount-percent">
+                        <form id="discountPercentForm">
+                            <div class="form-group">
+                                <label>Original Price (Rs.)</label>
+                                <input type="number" id="originalPrice2" placeholder="e.g., 5000" min="0" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Final Price (Rs.)</label>
+                                <input type="number" id="finalPrice2" placeholder="e.g., 4000" min="0" step="0.01" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Calculate Discount %</button>
+                        </form>
+                    </div>
+
+                    <!-- Calculator 3: Calculate Original Price -->
+                    <div class="calculator-content" id="original-price">
+                        <form id="originalPriceForm">
+                            <div class="form-group">
+                                <label>Final Price (Rs.)</label>
+                                <input type="number" id="finalPrice3" placeholder="e.g., 4000" min="0" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Discount Percentage (%)</label>
+                                <input type="number" id="discountPercent3" placeholder="e.g., 20" min="0" max="100" step="0.01" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Calculate Original Price</button>
+                        </form>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results" class="results">
+                        <h3>Results</h3>
+
+                        <div class="savings-display">
+                            <div class="amount" id="savingsAmount">Rs. 0</div>
+                            <div class="label">You Save</div>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Original Price:</span>
+                            <span class="result-value" id="resultOriginal">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Discount:</span>
+                            <span class="result-value" id="resultDiscount">0%</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Discount Amount:</span>
+                            <span class="result-value" id="resultAmount">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Final Price:</span>
+                            <span class="result-value" id="resultFinal">Rs. 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Shopping Sales:</strong> Calculate final price during sales</li>
+                            <li><strong>Online Shopping:</strong> Compare discounts across websites</li>
+                            <li><strong>Black Friday:</strong> Find best deals quickly</li>
+                            <li><strong>Business:</strong> Calculate sale prices for products</li>
+                            <li><strong>Budgeting:</strong> Plan purchases during sales</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>What is Discount?</h2>
+                        <p>A discount is a reduction in the original price of a product or service. It's usually expressed as a percentage off the original price. Discounts are common during sales, promotions, and special events in Pakistan like Eid, Independence Day, and Black Friday.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Discount Formulas</h2>
+                        <p><strong>Final Price = Original Price - (Original Price × Discount %)</strong></p>
+                        <p><strong>Discount Amount = Original Price × (Discount % ÷ 100)</strong></p>
+                        <p><strong>Discount % = [(Original - Final) ÷ Original] × 100</strong></p>
+                        <p><strong>Example:</strong></p>
+                        <ul>
+                            <li>Original Price: Rs. 5,000</li>
+                            <li>Discount: 20%</li>
+                            <li>Discount Amount: 5,000 × 0.20 = Rs. 1,000</li>
+                            <li>Final Price: 5,000 - 1,000 = Rs. 4,000</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Example (Pakistan)</h2>
+                        <h3>Daraz Sale - Mobile Phone:</h3>
+                        <ul>
+                            <li>Original Price: Rs. 45,000</li>
+                            <li>Discount: 15% off</li>
+                            <li>Discount Amount: Rs. 6,750</li>
+                            <li>Final Price: Rs. 38,250</li>
+                            <li>You Save: Rs. 6,750</li>
+                        </ul>
+
+                        <h3>Clothing Store - Eid Sale:</h3>
+                        <ul>
+                            <li>Original Price: Rs. 8,000</li>
+                            <li>Discount: 30% off</li>
+                            <li>Discount Amount: Rs. 2,400</li>
+                            <li>Final Price: Rs. 5,600</li>
+                            <li>You Save: Rs. 2,400</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Discount Scenarios</h2>
+                        <h3>10% Off:</h3>
+                        <p>Small discount, common for loyalty programs</p>
+
+                        <h3>20-30% Off:</h3>
+                        <p>Standard sale discount in Pakistan</p>
+
+                        <h3>50% Off:</h3>
+                        <p>Major sale, clearance, or end-of-season</p>
+
+                        <h3>70-80% Off:</h3>
+                        <p>Clearance sale, last pieces, or special promotions</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Fake discounts:</strong> Check if original price is genuine</li>
+                            <li><strong>Additional charges:</strong> Consider delivery and taxes</li>
+                            <li><strong>Impulse buying:</strong> Don't buy just because of discount</li>
+                            <li><strong>Quality compromise:</strong> Ensure product quality is good</li>
+                            <li><strong>Return policy:</strong> Check if sale items are returnable</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>Shoppers:</strong> Calculate savings during sales</li>
+                            <li><strong>Online Buyers:</strong> Compare prices across platforms</li>
+                            <li><strong>Business Owners:</strong> Set sale prices</li>
+                            <li><strong>Retailers:</strong> Calculate profit margins</li>
+                            <li><strong>Students:</strong> Budget shopping with discounts</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Popular Sale Events in Pakistan</h2>
+                        <ul>
+                            <li><strong>Black Friday:</strong> November - Up to 70% off</li>
+                            <li><strong>11.11 Sale:</strong> November 11 - Major discounts</li>
+                            <li><strong>12.12 Sale:</strong> December 12 - Year-end sales</li>
+                            <li><strong>Eid Sales:</strong> Before Eid - 20-50% off</li>
+                            <li><strong>Independence Day:</strong> August 14 - Special offers</li>
+                            <li><strong>New Year Sale:</strong> January - Clearance sales</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Smart Shopping Tips</h2>
+                        <ul>
+                            <li>Compare prices before and during sales</li>
+                            <li>Use price tracking tools and apps</li>
+                            <li>Check multiple websites for best deals</li>
+                            <li>Read reviews before buying discounted items</li>
+                            <li>Calculate per-unit price for bulk discounts</li>
+                            <li>Don't buy unnecessary items just for discount</li>
+                            <li>Check warranty and return policy</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> This calculator provides discount calculations for reference only. Always verify final prices with the seller. Check for additional charges like delivery, taxes, or service fees. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/discount.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.calculator-content').forEach(c => c.classList.remove('active'));
+
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+
+                document.getElementById('results').style.display = 'none';
+            });
+        });
+
+        // Add keyboards to inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            addKeyboard('originalPrice1', 'finance');
+            addKeyboard('discountPercent1', 'percentage');
+            addKeyboard('originalPrice2', 'finance');
+            addKeyboard('finalPrice2', 'finance');
+            addKeyboard('finalPrice3', 'finance');
+            addKeyboard('discountPercent3', 'percentage');
+        });
+    </script>
+</body>
+</html>

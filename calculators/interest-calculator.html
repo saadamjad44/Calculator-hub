@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Interest Calculator - Calculate simple and compound interest for Pakistan. Perfect for savings, investments, and loans.">
+    <meta name="keywords" content="interest calculator, compound interest, simple interest, pakistan savings, investment calculator">
+    <title>Interest Calculator - Simple & Compound Interest | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .interest-display {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .interest-display .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .interest-display .label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 700;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .interest-display .amount {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Interest Calculator
+            </div>
+
+            <h1 class="page-title">Interest Calculator</h1>
+            <p class="page-subtitle">Calculate simple and compound interest for savings and investments</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Calculate Interest</h3>
+                    <form id="interestForm">
+                        <div class="form-group">
+                            <label>Principal Amount (Rs.)</label>
+                            <input type="number" id="principal" placeholder="e.g., 100000" min="0" step="1000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Annual Interest Rate (%)</label>
+                            <input type="number" id="rate" placeholder="e.g., 10" min="0" max="100" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Time Period (Years)</label>
+                            <input type="number" id="time" placeholder="e.g., 5" min="0" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Interest Type</label>
+                            <select id="interestType">
+                                <option value="simple">Simple Interest</option>
+                                <option value="compound">Compound Interest</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="compoundFrequencyGroup" style="display: none;">
+                            <label>Compounding Frequency</label>
+                            <select id="compoundFrequency">
+                                <option value="1">Annually</option>
+                                <option value="2">Semi-Annually</option>
+                                <option value="4">Quarterly</option>
+                                <option value="12">Monthly</option>
+                                <option value="365">Daily</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Calculate Interest</button>
+                    </form>
+
+                    <!-- Results -->
+                    <div id="results" class="results">
+                        <h3>Your Results</h3>
+
+                        <div class="interest-display">
+                            <div class="amount" id="interestEarned">Rs. 0</div>
+                            <div class="label">Interest Earned</div>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Principal Amount:</span>
+                            <span class="result-value" id="resultPrincipal">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Interest Rate:</span>
+                            <span class="result-value" id="resultRate">0%</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Time Period:</span>
+                            <span class="result-value" id="resultTime">0 years</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Total Interest:</span>
+                            <span class="result-value" id="totalInterest">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Total Amount:</span>
+                            <span class="result-value" id="totalAmount">Rs. 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Savings Plans:</strong> Calculate returns on savings accounts</li>
+                            <li><strong>Fixed Deposits:</strong> Estimate FD returns</li>
+                            <li><strong>Investments:</strong> Plan investment growth</li>
+                            <li><strong>Loans:</strong> Calculate interest on borrowed money</li>
+                            <li><strong>Financial Planning:</strong> Compare investment options</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>What is Interest?</h2>
+                        <p>Interest is the cost of borrowing money or the return earned on savings/investments. In Pakistan, banks offer interest on savings accounts and fixed deposits, while charging interest on loans. Understanding interest helps in making better financial decisions.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Interest Formulas</h2>
+                        <h3>Simple Interest:</h3>
+                        <p><strong>SI = (P × R × T) ÷ 100</strong></p>
+                        <p><strong>Total Amount = P + SI</strong></p>
+                        <p>Where: P = Principal, R = Rate, T = Time</p>
+
+                        <h3>Compound Interest:</h3>
+                        <p><strong>A = P × (1 + R/n)^(n×T)</strong></p>
+                        <p><strong>CI = A - P</strong></p>
+                        <p>Where: n = compounding frequency per year</p>
+
+                        <p><strong>Example (Simple):</strong></p>
+                        <ul>
+                            <li>Principal: Rs. 100,000</li>
+                            <li>Rate: 10% per year</li>
+                            <li>Time: 5 years</li>
+                            <li>SI = (100,000 × 10 × 5) ÷ 100 = Rs. 50,000</li>
+                            <li>Total = Rs. 150,000</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Example (Pakistan)</h2>
+                        <h3>Bank Fixed Deposit:</h3>
+                        <ul>
+                            <li>Principal: Rs. 500,000</li>
+                            <li>Rate: 12% per year</li>
+                            <li>Time: 3 years</li>
+                            <li>Type: Simple Interest</li>
+                            <li>Interest: Rs. 180,000</li>
+                            <li>Total Amount: Rs. 680,000</li>
+                        </ul>
+
+                        <h3>Savings Account (Compound):</h3>
+                        <ul>
+                            <li>Principal: Rs. 200,000</li>
+                            <li>Rate: 8% per year</li>
+                            <li>Time: 5 years</li>
+                            <li>Compounding: Monthly</li>
+                            <li>Interest: Rs. 98,329</li>
+                            <li>Total Amount: Rs. 298,329</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Simple vs Compound Interest</h2>
+                        <h3>Simple Interest:</h3>
+                        <ul>
+                            <li>Calculated only on principal amount</li>
+                            <li>Interest remains constant each year</li>
+                            <li>Used in short-term loans and deposits</li>
+                            <li>Easy to calculate</li>
+                        </ul>
+
+                        <h3>Compound Interest:</h3>
+                        <ul>
+                            <li>Calculated on principal + accumulated interest</li>
+                            <li>Interest grows exponentially</li>
+                            <li>Used in savings accounts and long-term investments</li>
+                            <li>Earns more over time</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Wrong formula:</strong> Don't confuse simple and compound</li>
+                            <li><strong>Rate confusion:</strong> Ensure rate is annual percentage</li>
+                            <li><strong>Time units:</strong> Convert months to years (÷12)</li>
+                            <li><strong>Compounding frequency:</strong> Check how often interest compounds</li>
+                            <li><strong>Tax implications:</strong> Consider tax on interest income</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>Savers:</strong> Calculate returns on savings</li>
+                            <li><strong>Investors:</strong> Compare investment options</li>
+                            <li><strong>Students:</strong> Learn about interest calculations</li>
+                            <li><strong>Business Owners:</strong> Calculate loan costs</li>
+                            <li><strong>Financial Planners:</strong> Plan client investments</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Pakistan Bank Interest Rates (2026)</h2>
+                        <ul>
+                            <li><strong>Savings Account:</strong> 5-8% per year</li>
+                            <li><strong>Fixed Deposit (1 year):</strong> 10-13% per year</li>
+                            <li><strong>Fixed Deposit (3 years):</strong> 11-14% per year</li>
+                            <li><strong>Prize Bonds:</strong> Variable returns</li>
+                            <li><strong>National Savings:</strong> 12-15% per year</li>
+                        </ul>
+                        <p><em>Note: Rates vary by bank and are subject to change</em></p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Investment Tips</h2>
+                        <ul>
+                            <li>Compare interest rates across different banks</li>
+                            <li>Consider compound interest for long-term savings</li>
+                            <li>Reinvest interest to maximize returns</li>
+                            <li>Diversify investments across multiple options</li>
+                            <li>Check for early withdrawal penalties</li>
+                            <li>Consider inflation when calculating real returns</li>
+                            <li>Consult financial advisor for large investments</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> This calculator provides estimates for educational purposes. Actual interest rates and returns may vary by bank and investment type. Always verify with your financial institution. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/interest.js"></script>
+    <script>
+        // Show/hide compound frequency based on interest type
+        document.getElementById('interestType').addEventListener('change', function() {
+            const compoundGroup = document.getElementById('compoundFrequencyGroup');
+            if (this.value === 'compound') {
+                compoundGroup.style.display = 'block';
+            } else {
+                compoundGroup.style.display = 'none';
+            }
+        });
+
+        // Add keyboards to inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            addKeyboard('principal', 'finance');
+            addKeyboard('rate', 'percentage');
+            addKeyboard('time', 'numeric');
+        });
+    </script>
+</body>
+</html>

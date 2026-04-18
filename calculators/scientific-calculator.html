@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Scientific Calculator - Advanced calculator with trigonometry, logarithms, and scientific functions. Perfect for students and engineers in Pakistan.">
+    <meta name="keywords" content="scientific calculator, advanced calculator, trigonometry calculator, logarithm calculator, pakistan calculator">
+    <title>Scientific Calculator - Advanced Math Calculator | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .calculator-display {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 2rem;
+            text-align: right;
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            font-family: 'Courier New', monospace;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .display-expression {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            min-height: 1.2rem;
+        }
+
+        .display-result {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mode-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calc-btn {
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calc-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .calc-btn:active {
+            transform: translateY(0);
+        }
+
+        .calc-btn.operator {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .calc-btn.operator:hover {
+            opacity: 0.9;
+        }
+
+        .calc-btn.function {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .calc-btn.function:hover {
+            opacity: 0.9;
+        }
+
+        .calc-btn.clear {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .calc-btn.clear:hover {
+            opacity: 0.9;
+        }
+
+        .calc-btn.equals {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .calc-btn.equals:hover {
+            opacity: 0.9;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .calculator-display {
+                font-size: 1.5rem;
+                padding: 1rem;
+            }
+
+            .display-result {
+                font-size: 1.5rem;
+            }
+
+            .calculator-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .calc-btn {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Scientific Calculator
+            </div>
+
+            <h1 class="page-title">Scientific Calculator</h1>
+            <p class="page-subtitle">Advanced calculator with trigonometry, logarithms, and scientific functions</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Scientific Calculator</h3>
+
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" data-mode="deg">DEG</button>
+                        <button class="mode-btn" data-mode="rad">RAD</button>
+                    </div>
+
+                    <div class="calculator-display">
+                        <div class="display-expression" id="expression"></div>
+                        <div class="display-result" id="result">0</div>
+                    </div>
+
+                    <div class="calculator-buttons">
+                        <!-- Row 1 -->
+                        <button class="calc-btn function" data-function="sin">sin</button>
+                        <button class="calc-btn function" data-function="cos">cos</button>
+                        <button class="calc-btn function" data-function="tan">tan</button>
+                        <button class="calc-btn clear" data-action="clear">C</button>
+                        <button class="calc-btn clear" data-action="backspace">⌫</button>
+
+                        <!-- Row 2 -->
+                        <button class="calc-btn function" data-function="asin">sin⁻¹</button>
+                        <button class="calc-btn function" data-function="acos">cos⁻¹</button>
+                        <button class="calc-btn function" data-function="atan">tan⁻¹</button>
+                        <button class="calc-btn function" data-value="(">(</button>
+                        <button class="calc-btn function" data-value=")">)</button>
+
+                        <!-- Row 3 -->
+                        <button class="calc-btn function" data-function="log">log</button>
+                        <button class="calc-btn function" data-function="ln">ln</button>
+                        <button class="calc-btn function" data-function="sqrt">√</button>
+                        <button class="calc-btn function" data-function="pow">x²</button>
+                        <button class="calc-btn operator" data-value="/">÷</button>
+
+                        <!-- Row 4 -->
+                        <button class="calc-btn function" data-value="pi">π</button>
+                        <button class="calc-btn function" data-value="e">e</button>
+                        <button class="calc-btn" data-value="7">7</button>
+                        <button class="calc-btn" data-value="8">8</button>
+                        <button class="calc-btn" data-value="9">9</button>
+
+                        <!-- Row 5 -->
+                        <button class="calc-btn function" data-function="exp">eˣ</button>
+                        <button class="calc-btn function" data-function="fact">x!</button>
+                        <button class="calc-btn" data-value="4">4</button>
+                        <button class="calc-btn" data-value="5">5</button>
+                        <button class="calc-btn" data-value="6">6</button>
+
+                        <!-- Row 6 -->
+                        <button class="calc-btn operator" data-value="*">×</button>
+                        <button class="calc-btn operator" data-value="-">-</button>
+                        <button class="calc-btn" data-value="1">1</button>
+                        <button class="calc-btn" data-value="2">2</button>
+                        <button class="calc-btn" data-value="3">3</button>
+
+                        <!-- Row 7 -->
+                        <button class="calc-btn operator" data-value="+">+</button>
+                        <button class="calc-btn operator" data-value="%">%</button>
+                        <button class="calc-btn" data-value="0">0</button>
+                        <button class="calc-btn" data-value=".">.</button>
+                        <button class="calc-btn equals" data-action="equals">=</button>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Engineering:</strong> Complex calculations</li>
+                            <li><strong>Physics:</strong> Trigonometry and logarithms</li>
+                            <li><strong>Mathematics:</strong> Advanced math problems</li>
+                            <li><strong>Chemistry:</strong> Scientific notation</li>
+                            <li><strong>Students:</strong> College and university math</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Scientific Functions</h2>
+                        <h3>Trigonometry:</h3>
+                        <ul>
+                            <li><strong>sin, cos, tan:</strong> Basic trig functions</li>
+                            <li><strong>sin⁻¹, cos⁻¹, tan⁻¹:</strong> Inverse functions</li>
+                            <li><strong>DEG/RAD:</strong> Degree or Radian mode</li>
+                        </ul>
+
+                        <h3>Logarithms:</h3>
+                        <ul>
+                            <li><strong>log:</strong> Base 10 logarithm</li>
+                            <li><strong>ln:</strong> Natural logarithm (base e)</li>
+                        </ul>
+
+                        <h3>Powers & Roots:</h3>
+                        <ul>
+                            <li><strong>x²:</strong> Square of number</li>
+                            <li><strong>√:</strong> Square root</li>
+                            <li><strong>eˣ:</strong> Exponential function</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Constants</h2>
+                        <ul>
+                            <li><strong>π (pi):</strong> 3.14159... (circle constant)</li>
+                            <li><strong>e:</strong> 2.71828... (Euler's number)</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Example Calculations</h2>
+                        <h3>Trigonometry:</h3>
+                        <p>sin(30°) = 0.5</p>
+                        <p>cos(60°) = 0.5</p>
+
+                        <h3>Logarithms:</h3>
+                        <p>log(100) = 2</p>
+                        <p>ln(e) = 1</p>
+
+                        <h3>Powers:</h3>
+                        <p>5² = 25</p>
+                        <p>√16 = 4</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Tips for Students</h2>
+                        <ul>
+                            <li>Check DEG/RAD mode for trig functions</li>
+                            <li>Use parentheses for complex expressions</li>
+                            <li>Verify results with manual calculations</li>
+                            <li>Practice with simple examples first</li>
+                            <li>Understand the math before using calculator</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Uses in Pakistan</h2>
+                        <ul>
+                            <li><strong>Engineering Students:</strong> NUST, GIKI, UET</li>
+                            <li><strong>Medical Students:</strong> Physics calculations</li>
+                            <li><strong>A-Level Students:</strong> Math and Physics</li>
+                            <li><strong>University:</strong> Advanced mathematics</li>
+                            <li><strong>Professionals:</strong> Engineering work</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/calculators/scientific.js"></script>
+</body>
+</html>

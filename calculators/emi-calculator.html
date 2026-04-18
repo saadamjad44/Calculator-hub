@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free EMI Calculator for Pakistan - Calculate loan EMI, total interest, and repayment schedule. Perfect for home loans, car loans, and personal loans.">
+    <meta name="keywords" content="emi calculator pakistan, loan calculator, home loan emi, car loan calculator, personal loan emi">
+    <title>EMI Calculator Pakistan - Calculate Loan EMI & Interest | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-tool {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item.highlight {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / EMI Calculator
+            </div>
+
+            <h1 class="page-title">EMI Calculator Pakistan</h1>
+            <p class="page-subtitle">Calculate your monthly loan EMI, total interest, and repayment schedule for home loans, car loans, and personal loans</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calculator-tool">
+                    <div class="calc-card">
+                        <h3>Calculate Your EMI</h3>
+                        <form id="emiForm">
+                            <div class="form-group">
+                                <label>Loan Amount (Rs.)</label>
+                                <input type="number" id="loanAmount" placeholder="e.g., 1000000" min="1000" step="1000" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Annual Interest Rate (%)</label>
+                                <input type="number" id="interestRate" placeholder="e.g., 12.5" min="0.1" max="50" step="0.1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Loan Tenure (Years)</label>
+                                <input type="number" id="loanTenure" placeholder="e.g., 20" min="1" max="30" step="1" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Calculate EMI</button>
+                        </form>
+
+                        <!-- Results -->
+                        <div id="results" class="results">
+                            <h3>Your EMI Details</h3>
+
+                            <div class="result-item highlight">
+                                <span class="result-label">Monthly EMI:</span>
+                                <span class="result-value" id="monthlyEMI">Rs. 0</span>
+                            </div>
+
+                            <div class="result-item">
+                                <span class="result-label">Principal Amount:</span>
+                                <span class="result-value" id="principalAmount">Rs. 0</span>
+                            </div>
+
+                            <div class="result-item">
+                                <span class="result-label">Total Interest:</span>
+                                <span class="result-value" id="totalInterest">Rs. 0</span>
+                            </div>
+
+                            <div class="result-item">
+                                <span class="result-label">Total Amount Payable:</span>
+                                <span class="result-value" id="totalAmount">Rs. 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Home Loan:</strong> Calculate EMI for house purchase in Pakistan</li>
+                            <li><strong>Car Loan:</strong> Find monthly installment for vehicle financing</li>
+                            <li><strong>Personal Loan:</strong> Plan repayment for personal financing</li>
+                            <li><strong>Business Loan:</strong> Calculate business loan EMI</li>
+                            <li><strong>Loan Comparison:</strong> Compare different loan offers</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>What is EMI?</h2>
+                        <p>EMI (Equated Monthly Installment) is a fixed payment amount made by a borrower to a lender at a specified date each calendar month. EMIs are used to pay off both interest and principal each month so that over a specified number of years, the loan is paid off in full.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>EMI Formula</h2>
+                        <p><strong>EMI = [P × R × (1+R)^N] / [(1+R)^N-1]</strong></p>
+                        <p><strong>Where:</strong></p>
+                        <ul>
+                            <li>P = Principal loan amount</li>
+                            <li>R = Monthly interest rate (Annual rate / 12 / 100)</li>
+                            <li>N = Loan tenure in months</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Example (Pakistan)</h2>
+                        <h3>Home Loan Scenario:</h3>
+                        <p><strong>Loan Details:</strong></p>
+                        <ul>
+                            <li>Loan Amount: Rs. 50,00,000 (50 Lakh)</li>
+                            <li>Interest Rate: 12.5% per annum (typical Pakistan rate)</li>
+                            <li>Tenure: 20 years</li>
+                        </ul>
+                        <p><strong>Result:</strong></p>
+                        <ul>
+                            <li>Monthly EMI: Rs. 55,757</li>
+                            <li>Total Interest: Rs. 83,81,680</li>
+                            <li>Total Amount: Rs. 1,33,81,680</li>
+                        </ul>
+                        <p><strong>Note:</strong> This is based on typical home loan rates in Pakistan. Actual rates may vary by bank.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Ignoring processing fees:</strong> Banks charge 1-2% processing fee</li>
+                            <li><strong>Not comparing rates:</strong> 0.5% difference = thousands saved</li>
+                            <li><strong>Choosing wrong tenure:</strong> Longer tenure = more interest</li>
+                            <li><strong>Forgetting insurance:</strong> Loan insurance adds to cost</li>
+                            <li><strong>Not reading fine print:</strong> Check for hidden charges</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>Home Buyers:</strong> Planning to buy house in Pakistan</li>
+                            <li><strong>Car Buyers:</strong> Financing vehicle purchase</li>
+                            <li><strong>Salaried Individuals:</strong> Taking personal loans</li>
+                            <li><strong>Business Owners:</strong> Business expansion loans</li>
+                            <li><strong>Loan Seekers:</strong> Comparing different bank offers</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Tips to Reduce EMI</h2>
+                        <ul>
+                            <li>Make larger down payment (20-30% recommended)</li>
+                            <li>Choose longer tenure for lower monthly EMI</li>
+                            <li>Compare rates from multiple banks</li>
+                            <li>Maintain good credit score (CIBIL/ECIB)</li>
+                            <li>Consider prepayment when possible</li>
+                            <li>Negotiate interest rate with bank</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> This calculator provides estimates only. Actual EMI may vary based on bank policies, processing fees, and other charges. Always consult with your bank for accurate calculations. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/emi.js"></script>
+    <script>
+        // Add keyboards to all inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            addKeyboard('loanAmount', 'finance');
+            addKeyboard('interestRate', 'finance');
+            addKeyboard('loanTenure', 'numeric');
+        });
+    </script>
+</body>
+</html>

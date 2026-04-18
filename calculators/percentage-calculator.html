@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="stylesheet" href="../assets/css/dark-mode.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
     <style>
         .calculator-page {
             padding: 2rem 0;
@@ -367,6 +368,18 @@
 
     <script src="../assets/js/main.js"></script>
     <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
     <script src="../assets/js/calculators/percentage.js"></script>
+    <script>
+        // Add keyboards to all inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            addKeyboard('percent1', 'percentage');
+            addKeyboard('number1', 'percentage');
+            addKeyboard('number2', 'percentage');
+            addKeyboard('number3', 'percentage');
+            addKeyboard('oldValue', 'percentage');
+            addKeyboard('newValue', 'percentage');
+        });
+    </script>
 </body>
 </html>

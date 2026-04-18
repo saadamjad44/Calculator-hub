@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Pakistan Tax Calculator 2026 - Calculate income tax, salary tax deductions for salaried individuals. Updated FBR tax slabs and rates.">
+    <meta name="keywords" content="pakistan tax calculator, income tax calculator, salary tax, fbr tax, tax slab pakistan 2026">
+    <title>Pakistan Tax Calculator 2026 - Income & Salary Tax | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tax-summary {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .tax-summary .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .tax-summary .label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 700;
+        }
+
+        .tax-breakdown {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+        }
+
+        .tax-breakdown h4 {
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+        }
+
+        .slab-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: var(--card-bg);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .tax-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .tax-table th,
+        .tax-table td {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .tax-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .tax-summary .amount {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / Tax Calculator
+            </div>
+
+            <h1 class="page-title">Pakistan Tax Calculator 2026</h1>
+            <p class="page-subtitle">Calculate your income tax based on FBR tax slabs for salaried individuals</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Calculate Your Tax</h3>
+                    <form id="taxForm">
+                        <div class="form-group">
+                            <label>Annual Income (Rs.)</label>
+                            <input type="number" id="annualIncome" placeholder="e.g., 1200000" min="0" step="1000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tax Year</label>
+                            <select id="taxYear">
+                                <option value="2026">2026 (Current)</option>
+                                <option value="2025">2025</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Calculate Tax</button>
+                    </form>
+
+                    <!-- Results -->
+                    <div id="results" class="results">
+                        <h3>Your Tax Calculation</h3>
+
+                        <div class="tax-summary">
+                            <div class="amount" id="totalTax">Rs. 0</div>
+                            <div class="label">Total Annual Tax</div>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Annual Income:</span>
+                            <span class="result-value" id="displayIncome">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Taxable Income:</span>
+                            <span class="result-value" id="taxableIncome">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Tax Rate:</span>
+                            <span class="result-value" id="taxRate">0%</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Monthly Tax:</span>
+                            <span class="result-value" id="monthlyTax">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Net Annual Income:</span>
+                            <span class="result-value" id="netIncome">Rs. 0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Net Monthly Income:</span>
+                            <span class="result-value" id="netMonthly">Rs. 0</span>
+                        </div>
+
+                        <div class="tax-breakdown">
+                            <h4>Tax Breakdown by Slab:</h4>
+                            <div id="slabBreakdown"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Salary Planning:</strong> Know your take-home salary</li>
+                            <li><strong>Job Offers:</strong> Compare net salaries</li>
+                            <li><strong>Tax Filing:</strong> Estimate annual tax liability</li>
+                            <li><strong>Financial Planning:</strong> Budget after-tax income</li>
+                            <li><strong>Freelancers:</strong> Calculate tax on income</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Pakistan Tax Slabs 2026</h2>
+                        <table class="tax-table">
+                            <thead>
+                                <tr>
+                                    <th>Income Range (Rs.)</th>
+                                    <th>Tax Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>0 - 600,000</td>
+                                    <td>0%</td>
+                                </tr>
+                                <tr>
+                                    <td>600,001 - 1,200,000</td>
+                                    <td>5%</td>
+                                </tr>
+                                <tr>
+                                    <td>1,200,001 - 2,400,000</td>
+                                    <td>15%</td>
+                                </tr>
+                                <tr>
+                                    <td>2,400,001 - 3,600,000</td>
+                                    <td>25%</td>
+                                </tr>
+                                <tr>
+                                    <td>3,600,001 - 6,000,000</td>
+                                    <td>30%</td>
+                                </tr>
+                                <tr>
+                                    <td>Above 6,000,000</td>
+                                    <td>35%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>How Tax is Calculated?</h2>
+                        <p>Pakistan uses a progressive tax system where different portions of your income are taxed at different rates.</p>
+                        <p><strong>Example: Annual Income Rs. 1,500,000</strong></p>
+                        <ul>
+                            <li>First Rs. 600,000: 0% = Rs. 0</li>
+                            <li>Next Rs. 600,000: 5% = Rs. 30,000</li>
+                            <li>Next Rs. 300,000: 15% = Rs. 45,000</li>
+                            <li><strong>Total Tax: Rs. 75,000</strong></li>
+                            <li><strong>Net Income: Rs. 1,425,000</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Example (Pakistan)</h2>
+                        <h3>Software Engineer (Salary: Rs. 150,000/month):</h3>
+                        <ul>
+                            <li>Annual Income: Rs. 1,800,000</li>
+                            <li>Tax Calculation:</li>
+                            <li>- First 600k: Rs. 0</li>
+                            <li>- Next 600k: Rs. 30,000 (5%)</li>
+                            <li>- Next 600k: Rs. 90,000 (15%)</li>
+                            <li><strong>Total Tax: Rs. 120,000/year</strong></li>
+                            <li><strong>Monthly Tax: Rs. 10,000</strong></li>
+                            <li><strong>Net Salary: Rs. 140,000/month</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Tax Exemptions & Deductions</h2>
+                        <ul>
+                            <li><strong>Basic Exemption:</strong> First Rs. 600,000 is tax-free</li>
+                            <li><strong>Zakat:</strong> 2.5% on savings (separate from income tax)</li>
+                            <li><strong>Donations:</strong> Charitable donations may be deductible</li>
+                            <li><strong>Provident Fund:</strong> Contributions may reduce taxable income</li>
+                            <li><strong>Medical Allowance:</strong> Up to 10% of basic salary</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Gross vs Net:</strong> Don't confuse gross salary with taxable income</li>
+                            <li><strong>Wrong slab:</strong> Tax is progressive, not flat rate</li>
+                            <li><strong>Missing exemptions:</strong> Claim all eligible deductions</li>
+                            <li><strong>Late filing:</strong> File tax returns before deadline</li>
+                            <li><strong>Not keeping records:</strong> Maintain salary slips and receipts</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>Salaried Employees:</strong> Calculate monthly deductions</li>
+                            <li><strong>Job Seekers:</strong> Compare net salaries of offers</li>
+                            <li><strong>Freelancers:</strong> Estimate tax on annual income</li>
+                            <li><strong>Business Owners:</strong> Plan salary structure</li>
+                            <li><strong>HR Departments:</strong> Calculate employee tax</li>
+                            <li><strong>Tax Filers:</strong> Verify FBR calculations</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Important Tax Deadlines</h2>
+                        <ul>
+                            <li><strong>September 30:</strong> Annual tax return filing deadline</li>
+                            <li><strong>Monthly:</strong> Employer deducts tax from salary</li>
+                            <li><strong>Quarterly:</strong> Advance tax payments (for some)</li>
+                            <li><strong>June 30:</strong> End of tax year</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Tax Saving Tips</h2>
+                        <ul>
+                            <li>Maximize provident fund contributions</li>
+                            <li>Claim all eligible allowances (medical, transport)</li>
+                            <li>Keep donation receipts for deductions</li>
+                            <li>Invest in tax-saving instruments</li>
+                            <li>File returns on time to avoid penalties</li>
+                            <li>Consult tax advisor for complex situations</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> This calculator provides estimates based on standard FBR tax slabs. Actual tax may vary based on exemptions, deductions, and individual circumstances. Always consult FBR or a tax professional for accurate calculations. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/tax.js"></script>
+    <script>
+        // Add keyboard to income input
+        document.addEventListener('DOMContentLoaded', function() {
+            addKeyboard('annualIncome', 'finance');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="All Calculators - Complete list of free online calculators for Pakistan. Finance, education, health, and utility calculators.">
+    <meta name="keywords" content="calculators, online calculator, pakistan calculators, free calculators">
+    <title>All Calculators - Calculator Hub Pakistan</title>
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .calculators-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="calculators.html" class="active">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculators-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">All Calculators</h1>
+                <p class="page-subtitle">Complete collection of free online calculators for Pakistan</p>
+            </div>
+
+            <!-- Basic Calculators -->
+            <section class="category-section">
+                <h2 class="category-title">🧮 Basic Calculators</h2>
+                <div class="calculator-grid">
+                    <a href="calculators/simple-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">🧮</div>
+                        <h3 class="calculator-card__title">Simple Calculator</h3>
+                        <p class="calculator-card__description">Basic arithmetic calculator</p>
+                        <span class="calculator-card__badge">Popular</span>
+                    </a>
+
+                    <a href="calculators/scientific-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">🔬</div>
+                        <h3 class="calculator-card__title">Scientific Calculator</h3>
+                        <p class="calculator-card__description">Advanced math with trig & log</p>
+                        <span class="calculator-card__badge">Advanced</span>
+                    </a>
+
+                    <a href="calculators/percentage-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">%</div>
+                        <h3 class="calculator-card__title">Percentage Calculator</h3>
+                        <p class="calculator-card__description">Calculate percentages easily</p>
+                        <span class="calculator-card__badge">Popular</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Finance Calculators -->
+            <section class="category-section">
+                <h2 class="category-title">💰 Finance Calculators</h2>
+                <div class="calculator-grid">
+                    <a href="calculators/emi-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">🏠</div>
+                        <h3 class="calculator-card__title">EMI Calculator</h3>
+                        <p class="calculator-card__description">Calculate loan EMI for Pakistan</p>
+                        <span class="calculator-card__badge">Finance</span>
+                    </a>
+
+                    <a href="calculators/tax-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">📊</div>
+                        <h3 class="calculator-card__title">Tax Calculator</h3>
+                        <p class="calculator-card__description">Pakistan FBR tax calculator 2026</p>
+                        <span class="calculator-card__badge">Finance</span>
+                    </a>
+
+                    <a href="calculators/interest-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">💵</div>
+                        <h3 class="calculator-card__title">Interest Calculator</h3>
+                        <p class="calculator-card__description">Simple & compound interest</p>
+                        <span class="calculator-card__badge">Finance</span>
+                    </a>
+
+                    <a href="calculators/discount-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">🏷️</div>
+                        <h3 class="calculator-card__title">Discount Calculator</h3>
+                        <p class="calculator-card__description">Calculate sale prices & savings</p>
+                        <span class="calculator-card__badge">Shopping</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Education Calculators -->
+            <section class="category-section">
+                <h2 class="category-title">🎓 Education Calculators</h2>
+                <div class="calculator-grid">
+                    <a href="calculators/gpa-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">🎓</div>
+                        <h3 class="calculator-card__title">GPA Calculator</h3>
+                        <p class="calculator-card__description">Calculate semester GPA & CGPA</p>
+                        <span class="calculator-card__badge">Student</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Health Calculators -->
+            <section class="category-section">
+                <h2 class="category-title">⚕️ Health Calculators</h2>
+                <div class="calculator-grid">
+                    <a href="calculators/bmi-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">⚖️</div>
+                        <h3 class="calculator-card__title">BMI Calculator</h3>
+                        <p class="calculator-card__description">Body Mass Index calculator</p>
+                        <span class="calculator-card__badge">Health</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Utility Calculators -->
+            <section class="category-section">
+                <h2 class="category-title">🔧 Utility Calculators</h2>
+                <div class="calculator-grid">
+                    <a href="calculators/age-calculator.html" class="calculator-card">
+                        <div class="calculator-card__icon">🎂</div>
+                        <h3 class="calculator-card__title">Age Calculator</h3>
+                        <p class="calculator-card__description">Calculate exact age in years</p>
+                        <span class="calculator-card__badge">Utility</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/theme.js"></script>
+</body>
+</html>

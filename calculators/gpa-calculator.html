@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free GPA Calculator for Pakistani students - Calculate your semester GPA and CGPA easily. Supports 4.0 scale grading system.">
+    <meta name="keywords" content="gpa calculator, cgpa calculator, grade calculator, pakistan university gpa, student calculator">
+    <title>GPA Calculator - Calculate Your GPA & CGPA | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            align-items: center;
+        }
+
+        .course-row input,
+        .course-row select {
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .course-row input:focus,
+        .course-row select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-remove {
+            padding: 0.5rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item.highlight {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .grade-table th,
+        .grade-table td {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .grade-table th {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .course-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / GPA Calculator
+            </div>
+
+            <h1 class="page-title">GPA Calculator</h1>
+            <p class="page-subtitle">Calculate your semester GPA and CGPA - Perfect for Pakistani university students</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Calculate Your GPA</h3>
+                    <form id="gpaForm">
+                        <div id="coursesContainer">
+                            <!-- Course rows will be added here -->
+                        </div>
+                        <button type="button" class="btn-add" onclick="addCourse()">+ Add Course</button>
+                        <button type="submit" class="btn-primary">Calculate GPA</button>
+                    </form>
+
+                    <!-- Results -->
+                    <div id="results" class="results">
+                        <h3>Your Results</h3>
+
+                        <div class="result-item highlight">
+                            <span>Semester GPA:</span>
+                            <span id="gpaResult">0.00</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Total Credit Hours:</span>
+                            <span id="totalCredits">0</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Total Grade Points:</span>
+                            <span id="totalPoints">0.00</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Performance:</span>
+                            <span id="performance">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Semester Results:</strong> Calculate your semester GPA</li>
+                            <li><strong>CGPA Planning:</strong> Plan your overall CGPA</li>
+                            <li><strong>Grade Prediction:</strong> Predict final grades</li>
+                            <li><strong>Scholarship:</strong> Check eligibility for scholarships</li>
+                            <li><strong>Academic Planning:</strong> Plan course selection</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>What is GPA?</h2>
+                        <p>GPA (Grade Point Average) is a standard way of measuring academic achievement. It's calculated by dividing total grade points by total credit hours. Most Pakistani universities use a 4.0 scale.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>GPA Formula</h2>
+                        <p><strong>GPA = Total Grade Points ÷ Total Credit Hours</strong></p>
+                        <p><strong>Grade Points = Grade Value × Credit Hours</strong></p>
+                        <p><strong>Example:</strong></p>
+                        <ul>
+                            <li>Course 1: A (4.0) × 3 credits = 12 points</li>
+                            <li>Course 2: B (3.0) × 3 credits = 9 points</li>
+                            <li>Total: 21 points ÷ 6 credits = 3.5 GPA</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Grading Scale (4.0 System)</h2>
+                        <table class="grade-table">
+                            <thead>
+                                <tr>
+                                    <th>Grade</th>
+                                    <th>Points</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>A</td>
+                                    <td>4.0</td>
+                                    <td>85-100%</td>
+                                </tr>
+                                <tr>
+                                    <td>A-</td>
+                                    <td>3.7</td>
+                                    <td>80-84%</td>
+                                </tr>
+                                <tr>
+                                    <td>B+</td>
+                                    <td>3.3</td>
+                                    <td>75-79%</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>3.0</td>
+                                    <td>70-74%</td>
+                                </tr>
+                                <tr>
+                                    <td>B-</td>
+                                    <td>2.7</td>
+                                    <td>65-69%</td>
+                                </tr>
+                                <tr>
+                                    <td>C+</td>
+                                    <td>2.3</td>
+                                    <td>60-64%</td>
+                                </tr>
+                                <tr>
+                                    <td>C</td>
+                                    <td>2.0</td>
+                                    <td>55-59%</td>
+                                </tr>
+                                <tr>
+                                    <td>C-</td>
+                                    <td>1.7</td>
+                                    <td>50-54%</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>1.0</td>
+                                    <td>45-49%</td>
+                                </tr>
+                                <tr>
+                                    <td>F</td>
+                                    <td>0.0</td>
+                                    <td>0-44%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Example (Pakistan)</h2>
+                        <h3>Semester 1 - Computer Science Student:</h3>
+                        <ul>
+                            <li>Programming (3 credits): A (4.0) = 12 points</li>
+                            <li>Math (3 credits): B+ (3.3) = 9.9 points</li>
+                            <li>English (3 credits): A- (3.7) = 11.1 points</li>
+                            <li>Physics (4 credits): B (3.0) = 12 points</li>
+                        </ul>
+                        <p><strong>Total:</strong> 45 points ÷ 13 credits = <strong>3.46 GPA</strong></p>
+                        <p><strong>Performance:</strong> Very Good (Dean's List eligible)</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Wrong credit hours:</strong> Check your course outline</li>
+                            <li><strong>Mixing scales:</strong> Don't mix 4.0 and 5.0 scales</li>
+                            <li><strong>Ignoring failed courses:</strong> F grades count as 0.0</li>
+                            <li><strong>Forgetting lab credits:</strong> Labs have separate credits</li>
+                            <li><strong>Not planning ahead:</strong> Calculate required grades early</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>University Students:</strong> Calculate semester GPA</li>
+                            <li><strong>High Achievers:</strong> Track academic performance</li>
+                            <li><strong>Scholarship Seekers:</strong> Check eligibility (usually 3.0+)</li>
+                            <li><strong>Graduate Applicants:</strong> Plan for grad school (3.5+ needed)</li>
+                            <li><strong>Parents:</strong> Monitor student progress</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>GPA Performance Guide</h2>
+                        <ul>
+                            <li><strong>3.7 - 4.0:</strong> Excellent (Dean's List, High Honors)</li>
+                            <li><strong>3.3 - 3.69:</strong> Very Good (Honors)</li>
+                            <li><strong>3.0 - 3.29:</strong> Good (Satisfactory)</li>
+                            <li><strong>2.5 - 2.99:</strong> Average (Needs Improvement)</li>
+                            <li><strong>2.0 - 2.49:</strong> Below Average (Academic Warning)</li>
+                            <li><strong>Below 2.0:</strong> Poor (Academic Probation)</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> This calculator uses standard 4.0 grading scale. Your university may use different grading criteria. Always verify with your institution's grading policy. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/gpa.js"></script>
+</body>
+</html>

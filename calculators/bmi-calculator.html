@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free BMI Calculator - Calculate your Body Mass Index with height and weight. Get health category and ideal weight recommendations for Pakistan.">
+    <meta name="keywords" content="bmi calculator, body mass index, weight calculator, health calculator, pakistan bmi">
+    <title>BMI Calculator - Calculate Body Mass Index | Calculator Hub</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/keyboard.css">
+    <style>
+        .calculator-page {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .bmi-value {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .bmi-value .number {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .bmi-value .label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 700;
+        }
+
+        .bmi-chart {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+        }
+
+        .bmi-range {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .bmi-range.active {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .bmi-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 0.75rem;
+        }
+
+        .calculator-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-card ul, .info-card ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .bmi-value .number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1>🧮 Calculator Hub</h1>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#calculators">Calculators</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="calculator-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> / <a href="../index.html#calculators">Calculators</a> / BMI Calculator
+            </div>
+
+            <h1 class="page-title">BMI Calculator</h1>
+            <p class="page-subtitle">Calculate your Body Mass Index and get health recommendations</p>
+
+            <div class="calculator-layout">
+                <!-- Calculator Tool -->
+                <div class="calc-card">
+                    <h3>Calculate Your BMI</h3>
+                    <form id="bmiForm">
+                        <div class="form-group">
+                            <label>Unit System</label>
+                            <select id="unitSystem">
+                                <option value="metric">Metric (kg, cm)</option>
+                                <option value="imperial">Imperial (lbs, inches)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="weightLabel">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="e.g., 70" min="1" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="heightLabel">Height (cm)</label>
+                            <input type="number" id="height" placeholder="e.g., 170" min="1" step="0.1" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Calculate BMI</button>
+                    </form>
+
+                    <!-- Results -->
+                    <div id="results" class="results">
+                        <h3>Your BMI Results</h3>
+
+                        <div class="bmi-value">
+                            <div class="number" id="bmiValue">0.0</div>
+                            <div class="label" id="bmiCategory">-</div>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Weight Status:</span>
+                            <span class="result-value" id="weightStatus">-</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Health Risk:</span>
+                            <span class="result-value" id="healthRisk">-</span>
+                        </div>
+
+                        <div class="result-item">
+                            <span class="result-label">Ideal Weight Range:</span>
+                            <span class="result-value" id="idealWeight">-</span>
+                        </div>
+
+                        <div class="bmi-chart">
+                            <h4 style="margin-bottom: 0.75rem;">BMI Categories:</h4>
+                            <div class="bmi-range" data-range="underweight">
+                                <div class="bmi-color" style="background: #3b82f6;"></div>
+                                <span>Underweight: < 18.5</span>
+                            </div>
+                            <div class="bmi-range" data-range="normal">
+                                <div class="bmi-color" style="background: #10b981;"></div>
+                                <span>Normal: 18.5 - 24.9</span>
+                            </div>
+                            <div class="bmi-range" data-range="overweight">
+                                <div class="bmi-color" style="background: #f59e0b;"></div>
+                                <span>Overweight: 25 - 29.9</span>
+                            </div>
+                            <div class="bmi-range" data-range="obese">
+                                <div class="bmi-color" style="background: #ef4444;"></div>
+                                <span>Obese: ≥ 30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <aside class="calculator-info">
+                    <div class="info-card">
+                        <h2>When to use this calculator?</h2>
+                        <ul>
+                            <li><strong>Health Check:</strong> Monitor your weight status</li>
+                            <li><strong>Fitness Goals:</strong> Track weight loss/gain progress</li>
+                            <li><strong>Medical:</strong> Pre-screening for health conditions</li>
+                            <li><strong>Insurance:</strong> Health insurance applications</li>
+                            <li><strong>Sports:</strong> Maintain optimal weight for performance</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>What is BMI?</h2>
+                        <p>BMI (Body Mass Index) is a measure of body fat based on height and weight. It's a screening tool to identify potential weight problems in adults. BMI is calculated by dividing weight in kilograms by height in meters squared.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>BMI Formula</h2>
+                        <p><strong>Metric: BMI = Weight (kg) ÷ [Height (m)]²</strong></p>
+                        <p><strong>Imperial: BMI = [Weight (lbs) ÷ Height (in)²] × 703</strong></p>
+                        <p><strong>Example (Metric):</strong></p>
+                        <ul>
+                            <li>Weight: 70 kg</li>
+                            <li>Height: 170 cm (1.7 m)</li>
+                            <li>BMI = 70 ÷ (1.7 × 1.7) = 24.2</li>
+                            <li>Category: Normal weight</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Real-Life Example (Pakistan)</h2>
+                        <h3>Adult Male (Age 30):</h3>
+                        <ul>
+                            <li>Height: 175 cm (5'9")</li>
+                            <li>Weight: 75 kg (165 lbs)</li>
+                            <li>BMI: 24.5</li>
+                            <li>Category: Normal weight</li>
+                            <li>Status: Healthy weight range</li>
+                        </ul>
+
+                        <h3>Adult Female (Age 28):</h3>
+                        <ul>
+                            <li>Height: 160 cm (5'3")</li>
+                            <li>Weight: 55 kg (121 lbs)</li>
+                            <li>BMI: 21.5</li>
+                            <li>Category: Normal weight</li>
+                            <li>Status: Ideal weight</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>BMI Categories Explained</h2>
+                        <h3>Underweight (BMI < 18.5)</h3>
+                        <p>May indicate malnutrition, eating disorder, or health problems. Consult a doctor.</p>
+
+                        <h3>Normal Weight (BMI 18.5-24.9)</h3>
+                        <p>Healthy weight range. Maintain through balanced diet and exercise.</p>
+
+                        <h3>Overweight (BMI 25-29.9)</h3>
+                        <p>Increased health risks. Consider weight loss through diet and exercise.</p>
+
+                        <h3>Obese (BMI ≥ 30)</h3>
+                        <p>High health risks. Medical consultation recommended for weight management.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Common Mistakes to Avoid</h2>
+                        <ul>
+                            <li><strong>Wrong units:</strong> Don't mix kg with inches or lbs with cm</li>
+                            <li><strong>Ignoring muscle mass:</strong> Athletes may have high BMI but low body fat</li>
+                            <li><strong>Age factor:</strong> BMI interpretation differs for children and elderly</li>
+                            <li><strong>Pregnancy:</strong> BMI not accurate during pregnancy</li>
+                            <li><strong>Only metric:</strong> BMI is just one health indicator, not complete picture</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Who should use this?</h2>
+                        <ul>
+                            <li><strong>Adults (18-65):</strong> Regular health monitoring</li>
+                            <li><strong>Weight Watchers:</strong> Track weight loss progress</li>
+                            <li><strong>Fitness Enthusiasts:</strong> Maintain optimal weight</li>
+                            <li><strong>Health Conscious:</strong> Preventive health screening</li>
+                            <li><strong>Medical Patients:</strong> Pre-screening for conditions</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Limitations of BMI</h2>
+                        <ul>
+                            <li>Doesn't distinguish between muscle and fat</li>
+                            <li>May not be accurate for athletes and bodybuilders</li>
+                            <li>Doesn't account for age, gender, or ethnicity</li>
+                            <li>Not suitable for pregnant women</li>
+                            <li>Different standards for children and teenagers</li>
+                            <li>Doesn't measure body fat distribution</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Tips for Healthy Weight</h2>
+                        <ul>
+                            <li>Eat balanced diet with fruits and vegetables</li>
+                            <li>Exercise regularly (30 minutes daily)</li>
+                            <li>Drink plenty of water (8-10 glasses)</li>
+                            <li>Get adequate sleep (7-8 hours)</li>
+                            <li>Avoid processed and junk food</li>
+                            <li>Monitor portion sizes</li>
+                            <li>Consult healthcare provider for personalized advice</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="info-card" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+                <p><strong>⚠️ Disclaimer:</strong> BMI is a screening tool and not a diagnostic tool. It doesn't measure body fat directly. Always consult with a healthcare provider for medical advice. <a href="../disclaimer.html">Read full disclaimer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Calculator Hub</h4>
+                    <p>Your one-stop solution for all calculations</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Calculator Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/keyboard.js"></script>
+    <script src="../assets/js/calculators/bmi.js"></script>
+    <script>
+        // Add keyboards to inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            addKeyboard('weight', 'numeric');
+            addKeyboard('height', 'numeric');
+        });
+    </script>
+</body>
+</html>
